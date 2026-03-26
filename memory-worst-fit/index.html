@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Management - Worst Fit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Memory Management - Worst Fit</h1>
+            <p>Simulate memory allocation using the Worst Fit algorithm</p>
+        </header>
+        
+        <main>
+            <section class="controls panel">
+                <h2>Allocation Settings</h2>
+                
+                <div class="input-group">
+                    <label for="partitionType">Partitioning Type</label>
+                    <select id="partitionType">
+                        <option value="fixed">Fixed Partitioning</option>
+                        <option value="variable">Variable Partitioning</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="memoryBlocks">Memory Block Sizes</label>
+                    <input type="text" id="memoryBlocks" placeholder="e.g., 100, 500, 200, 300" value="100, 500, 200, 300">
+                    <small>Comma-separated, minimum 4 blocks required</small>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="processId">Process ID</label>
+                        <input type="text" id="processId" placeholder="e.g., P1">
+                    </div>
+                    <div class="input-group">
+                        <label for="processSize">Process Size</label>
+                        <input type="number" id="processSize" placeholder="e.g., 212" min="1">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Allocation Technique</label>
+                    <div class="technique-display">Worst Fit</div>
+                </div>
+
+                <div class="actions">
+                    <button id="allocateBtn" class="btn primary">Allocate Memory</button>
+                    <button id="nextBtn" class="btn secondary">Next Request</button>
+                    <button id="resetBtn" class="btn danger">Reset</button>
+                </div>
+            </section>
+
+            <section class="output panel">
+                <h2>Memory State</h2>
+                
+                <div id="message" class="message hidden"></div>
+                
+                <div id="memoryContainer" class="memory-container">
+                    <!-- Memory blocks will be rendered here dynamically -->
+                </div>
+                
+                <div class="fragmentation-info">
+                    <h3>Fragmentation</h3>
+                    <div class="frag-stats">
+                        <div class="stat">
+                            <span class="label">Internal Fragmentation:</span>
+                            <span id="internalFrag" class="value">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">External Fragmentation:</span>
+                            <span id="externalFrag" class="value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
